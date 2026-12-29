@@ -6,8 +6,7 @@ retest/closure loop — extended with a complete OWASP LLM Top 10 testing domain
 
 This repository is the public record for KISec Framework: what it is, how it
 reasons, what it has been validated against, and what it does **not** do. The
-framework itself is closed-source; this repo is the methodology, the roadmap,
-and the proof that it is real and actively maintained. There is no product source
+framework itself is closed-source; this repo is the methodology and the proof that it is real and actively maintained. There is no product source
 code here by design.
 
 ---
@@ -50,7 +49,7 @@ The honesty is the brand, so the limits are stated plainly:
   LFI/RFI are **not built**. SQLi, XSS, SSRF, auth/authz, and the structural WAF
   classes are.
 - **No Windows post-exploitation** — the post-exploitation phase is Linux-only.
-- **No cloud or mobile coverage** — planned, not shipped (see `ROADMAP.md`).
+- **No cloud or mobile coverage** — planned, not shipped.
 - **Not a replacement for a pentester** — detection is pattern- and oracle-based;
   a human confirms every finding.
 

@@ -8,7 +8,7 @@ targets we test.
 If you discover a vulnerability in KISec Framework — the application, this
 documentation, or any published artifact — please report it privately.
 
-- **Contact:** kisecframework@gmail.com
+- **Contact:** `<SECURITY-CONTACT>`  <!-- TODO: set a monitored address, e.g. [email protected] -->
 - **Please include:** affected component, a description, reproduction steps or a
   proof of concept, and the impact you observed.
 - **Please do not** open a public issue for a suspected vulnerability, or test
@@ -24,5 +24,5 @@ documentation, or any published artifact — please report it privately.
 
 In scope: the framework and its published components. Out of scope: third-party
 tools the framework orchestrates (report those to their maintainers), and the
-deliberate, documented limitations listed in `ROADMAP.md` (e.g. "not yet built"
-probe classes) — those are roadmap items, not vulnerabilities.
+deliberate, documented limitations noted in the README (e.g. "not yet built"
+probe classes) — those are intentional scope, not vulnerabilities.
