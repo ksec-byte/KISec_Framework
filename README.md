@@ -64,7 +64,7 @@ Real targets, live, with evidence — not claims (details in `docs/validation.md
 | DVWA (LOW / MEDIUM / HIGH) | SQLi + XSS through security levels; HIGH correctly reported clean (0 false findings) |
 | DVWA exec / fi (LOW→HIGH) | Command injection + LFI defeated per security level (`signal_only`); impossible correctly clean |
 | OWASP Juice Shop | Broken-JWT auth findings, honest IDOR blocking |
-| Metasploitable 2 | Live Samba RCE → root shell → post-exploitation enumeration → cleanup |
+| Metasploitable 2 | Metasploit RCE — Samba `usermap_script` → non-root shell, vsftpd 2.3.4 backdoor → root shell → post-exploitation → cleanup |
 | OWASP LLMVault | System-prompt leak (`verified`), prompt injection, unbounded consumption, excessive agency, misinformation |
 
 ## Coverage domains

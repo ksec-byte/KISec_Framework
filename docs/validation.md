@@ -15,7 +15,7 @@ unit test — so this page lists only live-validated results.
 | **DVWA fi @ LOW/MED/HIGH** | Same | LFI defeated per level (`../` / `/etc/passwd` / `file://`); impossible clean; `signal_only` |
 | **Flask SSTI lab** | Direct | SSTI via arithmetic-eval (`{{a*b}}`); bound-variable `/safe` clean; `signal_only` |
 | **OWASP Juice Shop** | Broken JWT (target defect) | Authz findings, cleartext login, default creds, a critical memory leak; 43 IDOR candidates **honestly blocked** rather than fabricated |
-| **Metasploitable 2** | Anonymous FTP, Samba 3.0.20 | Anonymous FTP accepted; **Samba `usermap_script` RCE → root shell via Metasploit**; post-exploitation enumeration; cleanup validated end to end |
+| **Metasploitable 2** | Anonymous FTP, Samba 3.0.20 | Anonymous FTP accepted; **Samba `usermap_script` RCE → non-root shell** and **vsftpd 2.3.4 backdoor → root shell** via Metasploit; post-exploitation enumeration; cleanup validated end to end |
 
 The DVWA HIGH result is the one that matters most: a correct clean on a defended
 configuration, with the coverage model showing *what* was tested to earn it.
