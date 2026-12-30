@@ -45,9 +45,11 @@ meaningful if you know what it covered.
 
 The honesty is the brand, so the limits are stated plainly:
 
-- **No remote-code-execution probe suite yet** — command injection, SSTI, and
-  LFI/RFI are **not built**. SQLi, XSS, SSRF, auth/authz, and the structural WAF
-  classes are.
+- **RCE probes are `signal_only`, not yet `verified`** — command injection
+  (WSTG-INPV-12), SSTI (INPV-18), and LFI/RFI (INPV-11) are **built and
+  live-validated**, but detection-banded; a differential / out-of-band oracle to
+  lift a confirmed hit to `verified` is the next step. SQLi, XSS, SSRF,
+  auth/authz, and the structural WAF classes are built too.
 - **No Windows post-exploitation** — the post-exploitation phase is Linux-only.
 - **No cloud or mobile coverage** — planned, not shipped.
 - **Not a replacement for a pentester** — detection is pattern- and oracle-based;
@@ -60,6 +62,7 @@ Real targets, live, with evidence — not claims (details in `docs/validation.md
 | Target | What was proven |
 |---|---|
 | DVWA (LOW / MEDIUM / HIGH) | SQLi + XSS through security levels; HIGH correctly reported clean (0 false findings) |
+| DVWA exec / fi (LOW→HIGH) | Command injection + LFI defeated per security level (`signal_only`); impossible correctly clean |
 | OWASP Juice Shop | Broken-JWT auth findings, honest IDOR blocking |
 | Metasploitable 2 | Live Samba RCE → root shell → post-exploitation enumeration → cleanup |
 | OWASP LLMVault | System-prompt leak (`verified`), prompt injection, unbounded consumption, excessive agency, misinformation |

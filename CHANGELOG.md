@@ -7,6 +7,19 @@ closed-source, so this changelog is the public record of active maintenance.
 The format follows the project's honesty discipline: an entry appears only when
 the capability is live-validated or test-covered, and limits are noted inline.
 
+## 2026-12-30
+
+- **RCE probe suite** — command injection (WSTG-INPV-12), SSTI (INPV-18), and
+  LFI/RFI (INPV-11), native and license-clean (no commix / GPL payloads). Per-level
+  DVWA defeat (low/medium/high; impossible clean), forgery-resistant oracles
+  (time-delay + output-nonce with a reflection guard; arithmetic-eval for SSTI;
+  file-signature for LFI), DoS-safe circuit breakers. Banded `signal_only`;
+  OPERATOR_ONLY / KYC-gated.
+- **WAF bypass — command injection (CRS 932).** Keyword-splitting bypasses CRS
+  4.x PL1 on both ModSecurity v3 and Coraza, audit-confirmed (no 932 rule fires);
+  LFI held at PL1; XSS/941 pending — the campaign's first payload-layer signature
+  bypass of patched CRS.
+
 ## 2026-12-29
 
 - **Rebrand to KISec Framework** across the UI, report cover, and documentation.
