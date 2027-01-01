@@ -7,6 +7,22 @@ closed-source, so this changelog is the public record of active maintenance.
 The format follows the project's honesty discipline: an entry appears only when
 the capability is live-validated or test-covered, and limits are noted inline.
 
+## 2027-01-01
+
+- **WSTG probe trio** — stored XSS (WSTG-INPV-02), CSRF (WSTG-SESS-05), and XXE
+  (WSTG-INPV-07), native and OPERATOR_ONLY / KYC-gated. Forgery-resistant oracles
+  (store->view nonce for stored XSS; mismatched-password safe replay + DOM-token
+  reuse chain for CSRF; a benign XML-sink control before the intrusive payload for
+  XXE). Live-validated against DVWA and a dedicated XXE lab.
+- **Honest-outcome reporting** — a `not_applicable` outcome distinct from `blocked`
+  and from clean: an inapplicable probe is skipped at preflight on positive Tier-0
+  counter-evidence (declared request content-types), never run intrusively, and
+  excluded from the coverage denominator rather than counted as a pass. `n/a` is
+  shown lowercase.
+- **WAF bypass — XSS (CRS 941) held.** Native XSS evasion (~18 payloads) blocked on
+  both engines at PL1 (libinjection `@detectXSS` + event-handler rules) — the XSS
+  analogue of the SQLi hold; supersedes the earlier "XSS/941 pending" note.
+
 ## 2026-12-30
 
 - **RCE probe suite** — command injection (WSTG-INPV-12), SSTI (INPV-18), and

@@ -22,6 +22,12 @@ Completion counts `tested` + `blocked` (both are decisions with evidence);
 `untested` and `surfaced` are reported separately so un-probed attack surface is
 visible, never folded away.
 
+An **inapplicable** (control × asset) pair — one the target structurally cannot
+present, shown by positive passively-acquirable evidence (e.g. an endpoint that
+declares it accepts no XML body, so XXE has no sink) — is excluded from this
+denominator entirely: not a pass, not a gap. Absence of such evidence means the
+probe runs; applicability is never decided by an intrusive probe.
+
 ## 2. Confidence bands — findings earn their certainty
 
 No finding is presented at a confidence the framework cannot defend. Each carries

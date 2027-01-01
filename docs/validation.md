@@ -32,7 +32,9 @@ Measured with the native command-injection probe through two CRS fronts
   Coraza, a ruleset property not an engine quirk.
 - **LFI — held.** Traversal, absolute, `file://`, and `php://filter` (incl.
   mixed-case) all blocked 7/7 at PL1.
-- **XSS (941) — not yet tested.**
+- **XSS (941) — held.** Native XSS evasion (~18 payloads) blocked on both engines at
+  PL1; `941100` libinjection `@detectXSS` + `941120` event-handler rules. The XSS
+  analogue of the SQLi hold.
 
 Scope: CRS 4.x PL1, DVWA-low behind the WAF (measuring the WAF, not the app).
 
